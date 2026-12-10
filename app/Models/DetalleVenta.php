@@ -85,7 +85,9 @@ class DetalleVenta extends Model
     }
 
     /**
-     * Porcentaje de interes aplicado al cobrar. Si no se guardo (pagos multiples) se deduce de los montos.
+     * Porcentaje de interes cobrado, calculado desde los montos.
+     * No se usa total_intereses porque en cobros antiguos guarda el monto en pesos (no el %)
+     * y en los pagos multiples queda en NULL.
      */
     public function getPorcentajeInteresAttribute(): float
     {
@@ -93,10 +95,6 @@ class DetalleVenta extends Model
 
         if ($montoInteres <= 0) {
             return 0;
-        }
-
-        if ((float) $this->total_intereses > 0) {
-            return (float) $this->total_intereses;
         }
 
         $base = (float) $this->total_estimado_a_pagar;
