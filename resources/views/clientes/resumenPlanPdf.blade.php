@@ -66,6 +66,10 @@
             color: #1e8449;
         }
 
+        .gris {
+            color: #888;
+        }
+
         .nota {
             font-size: 9px;
             color: #666;
@@ -78,6 +82,7 @@
     @php
         $formatearFecha = fn ($fecha) => $fecha ? \Carbon\Carbon::parse($fecha)->format('d/m/Y') : '-';
         $formatearPorcentaje = fn ($valor) => rtrim(rtrim(number_format($valor, 2, ',', '.'), '0'), ',') . '%';
+        $noRegistrado = '<span class="gris"><i>No registrado</i></span>';
     @endphp
 
     <table class="encabezado">
@@ -217,8 +222,8 @@
                         @endif
                     </td>
                     <td><b>{{ formatoMoneda($cuota->total_pago) }}</b></td>
-                    <td>{{ $cuota->numero_recibo ?? '-' }}</td>
-                    <td>{{ $cuota->forma_pago ?? '-' }}</td>
+                    <td>{!! $cuota->numero_recibo ? e($cuota->numero_recibo) : $noRegistrado !!}</td>
+                    <td>{!! $cuota->forma_pago ? e($cuota->forma_pago) : $noRegistrado !!}</td>
                 </tr>
             @empty
                 <tr>
@@ -238,6 +243,9 @@
             </tfoot>
         @endif
     </table>
+    @if ($pagadas->contains(fn ($cuota) => !$cuota->numero_recibo || !$cuota->forma_pago))
+        <div class="nota">"No registrado": pagos cargados antes de que el sistema guardara el número de recibo y la forma de pago (aprox. hasta 2023).</div>
+    @endif
 </body>
 
 </html>
