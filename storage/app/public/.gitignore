@@ -1,5 +1,6 @@
 !/.gitignore
 !/img/logoInnova.jpg
+!/img/logoInnova.png
 
 # Ignorar todo en la raíz, excepto los archivos anteriores
 /*
