@@ -69,6 +69,49 @@ class DetalleVenta extends Model
         return $this->pagado === 'si';
     }
 
+    /**
+     * Interes cobrado en pesos: diferencia entre lo pagado y el valor base de la cuota.
+     * Se calcula asi (y no desde total_intereses) porque los pagos multiples no guardan el %.
+     */
+    public function getMontoInteresAttribute(): float
+    {
+        if ($this->pagado !== 'si') {
+            return 0;
+        }
+
+        $diferencia = round((float) $this->total_pago - (float) $this->total_estimado_a_pagar, 2);
+
+        return $diferencia > 0.01 ? $diferencia : 0;
+    }
+
+    /**
+     * Porcentaje de interes aplicado al cobrar. Si no se guardo (pagos multiples) se deduce de los montos.
+     */
+    public function getPorcentajeInteresAttribute(): float
+    {
+        $montoInteres = $this->monto_interes;
+
+        if ($montoInteres <= 0) {
+            return 0;
+        }
+
+        if ((float) $this->total_intereses > 0) {
+            return (float) $this->total_intereses;
+        }
+
+        $base = (float) $this->total_estimado_a_pagar;
+
+        return $base > 0 ? round($montoInteres / $base * 100, 2) : 0;
+    }
+
+    /**
+     * Cuota impaga cuya fecha maxima de pago ya paso.
+     */
+    public function getEstaVencidaAttribute(): bool
+    {
+        return $this->pagado !== 'si' && $this->fecha_maxima_a_pagar < date('Y-m-d');
+    }
+
 
     /**
      * Cuotas de un recibo, opcionalmente acotadas a una venta.

@@ -84,3 +84,8 @@ function getFormatNombreApellido($nombreCliente, $apellidoCliente)
         return $nombreCliente . $apellidoCliente;
     }
 }
+
+function formatoMoneda($monto): string
+{
+    return '$ ' . number_format((float) $monto, 2, ',', '.');
+}

@@ -12,6 +12,7 @@ use App\Models\DetalleVenta;
 use App\Models\Parcela;
 use App\Models\Persona;
 use App\Models\Venta;
+use App\Services\ResumenPlanService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -374,6 +375,31 @@ class ClientesController extends Controller
         }
 
         return redirect()->route('clientes.estadoCuotas', [$parcela->id_parcela])->with('success', 'Precios actualizados correctamente!');
+    }
+
+    public function resumenPlan(ResumenPlanService $resumenPlanService, $idParcela)
+    {
+        $venta = Venta::where('id_parcela', $idParcela)->firstOrFail();
+
+        $resumen = $resumenPlanService->resumenVenta($venta);
+
+        return view('clientes.resumenPlan', $resumen);
+    }
+
+    public function resumenPlanPdf(ResumenPlanService $resumenPlanService, $idParcela)
+    {
+        $venta = Venta::where('id_parcela', $idParcela)->firstOrFail();
+
+        $resumen = $resumenPlanService->resumenVenta($venta);
+
+        $logo = file_get_contents(Storage::path('public/img/logoInnova.png'));
+        $resumen['logo'] = 'data:image/png;base64,' . base64_encode($logo);
+
+        $nombreArchivo = 'resumen-plan-' . Str::slug($venta->cliente->apellido . ' ' . $venta->cliente->nombre) . '-' . date('d-m-Y') . '.pdf';
+
+        return Pdf::loadView('clientes.resumenPlanPdf', $resumen)
+            ->setPaper('a4', 'portrait')
+            ->download($nombreArchivo);
     }
 
     public function calcularDeuda(Parcela $parcela)

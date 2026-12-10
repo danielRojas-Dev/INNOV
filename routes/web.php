@@ -216,6 +216,10 @@ Route::middleware(['auth'])->group(function () {
 
         Route::get('clientes/calcularDeuda/{parcela}', 'calcularDeuda')->name('clientes.calcularDeuda');
         Route::post('clientes/calcularDeudaResultado/{parcela}', 'calcularDeudaResultado')->name('clientes.calcularDeudaResultado');
+
+        // RESUMEN DE PLAN
+        Route::get('clientes/resumen-plan/{parcela}', 'resumenPlan')->name('clientes.resumenPlan');
+        Route::get('clientes/resumen-plan/{parcela}/pdf', 'resumenPlanPdf')->name('clientes.resumenPlanPdf');
     });
 
     // ROUTES RESERVA PARCELAS
@@ -245,6 +249,8 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(ReportesController::class)->group(function () {
         Route::get('reportes/planilla', 'planilla')->name('reportes.planilla');
         Route::post('reportes/planilla', 'exportarPlanilla')->name('reportes.exportarPlanilla');
+        Route::get('reportes/resumen-pagos', 'resumenPagos')->name('reportes.resumenPagos');
+        Route::get('reportes/resumen-pagos/excel', 'exportarResumenPagos')->name('reportes.exportarResumenPagos');
     });
 
 

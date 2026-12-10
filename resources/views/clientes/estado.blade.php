@@ -36,6 +36,9 @@
                                 <a href="{{ route('clientes.estadoCuotas', $parcela->id_parcela) }}"
                                     class="btn btn-primary">Ver Detalle</a>
 
+                                <a href="{{ route('clientes.resumenPlan', $parcela->id_parcela) }}"
+                                    class="btn btn-info">Resumen de Plan</a>
+
                                 @if ($parcela?->verificarCancelacionPlan)
                                     <a class="btn btn-success" disabled>Cancelado</a>
                                 @endif

@@ -187,6 +187,8 @@
                             <ul class="nav flex-column sub-menu">
                                 <li class="nav-item"> <a class="nav-link"
                                         href="{{ route('reportes.planilla') }}">Planilla</a></li>
+                                <li class="nav-item"> <a class="nav-link"
+                                        href="{{ route('reportes.resumenPagos') }}">Resumen de Pagos</a></li>
                                 {{-- <li class="nav-item"> <a class="nav-link"
                                         href="pages/ui-features/dropdowns.html">Dropdowns</a></li>
                                 <li class="nav-item"> <a class="nav-link"
