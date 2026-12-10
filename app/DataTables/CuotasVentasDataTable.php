@@ -41,6 +41,21 @@ class CuotasVentasDataTable extends DataTable
 
                 return "$ " . number_format($data->total_estimado_a_pagar, 2, ',', '.');
             })
+            ->addColumn('total_pagado', function ($data) {
+                if ($data->pagado !== 'si') {
+                    return '-';
+                }
+
+                $html = '<b>' . formatoMoneda($data->total_pago) . '</b>';
+
+                if ($data->monto_interes > 0) {
+                    $porcentaje = rtrim(rtrim(number_format($data->porcentaje_interes, 2, ',', '.'), '0'), ',');
+
+                    return $html . "<br><small class='text-danger'>Con interés: + " . formatoMoneda($data->monto_interes) . " ($porcentaje%)</small>";
+                }
+
+                return $html . "<br><small class='text-success'>Sin interés</small>";
+            })
             ->addColumn('pagado', function ($data) {
                 if ($data->pagado == 'no') {
                     return "<span class='badge badge-danger'>NO</span>";
@@ -77,7 +92,7 @@ class CuotasVentasDataTable extends DataTable
                 return $data->actualizarCuotas ? 'table-danger' : '';
 
             })
-            ->rawColumns(['Estimado Pagar', 'pagado', 'cobrar', 'editar', 'volantePago', 'fecha_maxima_a_pagar']);
+            ->rawColumns(['Estimado Pagar', 'total_pagado', 'pagado', 'cobrar', 'editar', 'volantePago', 'fecha_maxima_a_pagar']);
     }
 
     /**
@@ -126,6 +141,7 @@ class CuotasVentasDataTable extends DataTable
             ['name' => 'numero_cuota', 'title' => 'Cuota', 'data' => 'numero_cuota', 'searchable' => false, 'orderable' => false, 'className' => 'text-center'],
             ['name' => 'fecha_maxima_a_pagar', 'title' => 'Vencimiento - Pago', 'data' => 'fecha_maxima_a_pagar', 'searchable' => false, 'orderable' => false, 'className' => 'text-center'],
             ['name' => 'total_estimado_a_pagar', 'title' => 'Estimado Pagar', 'data' => 'total_estimado_a_pagar', 'searchable' => false, 'orderable' => false, 'className' => 'text-center'],
+            ['name' => 'total_pagado', 'title' => 'Total Pagado', 'data' => 'total_pagado', 'searchable' => false, 'orderable' => false, 'className' => 'text-center'],
             ['name' => 'pagado', 'title' => 'Pagado', 'data' => 'pagado', 'searchable' => true, 'orderable' => false, 'className' => 'text-center'],
             ['name' => 'cobrar', 'title' => 'Cobrar', 'data' => 'cobrar', 'searchable' => false, 'orderable' => false, 'className' => 'text-center'],
             ['name' => 'editar', 'title' => 'Editar', 'data' => 'editar', 'searchable' => false, 'orderable' => false, 'className' => 'text-center'],
